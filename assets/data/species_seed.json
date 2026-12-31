@@ -1,0 +1,767 @@
+[
+  {
+    "commonName": "Clown Anemonefish",
+    "scientificName": "Amphiprion ocellaris",
+    "category": "Fish",
+    "habitat": "Coral reefs, associated with sea anemones",
+    "size": "Up to 11 cm",
+    "diet": "Omnivore – plankton, algae, small invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Iconic orange fish with three white bars edged in black. Common on Malaysian coral reefs including Redang, Perhentian and Tioman. Lives in symbiotic relationship with anemones.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "amphiprion_ocellaris",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Clark's Anemonefish",
+    "scientificName": "Amphiprion clarkii",
+    "category": "Fish",
+    "habitat": "Coral reefs and lagoons",
+    "size": "Up to 15 cm",
+    "diet": "Omnivore",
+    "conservationStatus": "Least Concern",
+    "description": "Variable colouration; often yellow-orange with two white bars. Widespread across the Indo-Pacific and common in Malaysian waters.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "amphiprion_clarkii",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Pink Anemonefish",
+    "scientificName": "Amphiprion perideraion",
+    "category": "Fish",
+    "habitat": "Coral reefs with host anemones",
+    "size": "Up to 10 cm",
+    "diet": "Omnivore",
+    "conservationStatus": "Least Concern",
+    "description": "Pinkish-orange body with a single white stripe on the dorsal ridge. Found on east coast Malaysian reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "amphiprion_perideraion",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Eight-banded Butterflyfish",
+    "scientificName": "Chaetodon octofasciatus",
+    "category": "Fish",
+    "habitat": "Coral-rich reefs",
+    "size": "Up to 12 cm",
+    "diet": "Coral polyps and small invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Yellow body with eight vertical black bands. Very common on Malaysian coral reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "chaetodon_octofasciatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Lineated Butterflyfish",
+    "scientificName": "Chaetodon trifasciatus",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 15 cm",
+    "diet": "Coral polyps",
+    "conservationStatus": "Near Threatened",
+    "description": "Orange-yellow with thin horizontal lines and a dark eye-band. Frequent on east coast reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "chaetodon_trifasciatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Near Threatened"
+    }
+  },
+  {
+    "commonName": "Longfin Bannerfish",
+    "scientificName": "Heniochus acuminatus",
+    "category": "Fish",
+    "habitat": "Coral reefs and outer slopes",
+    "size": "Up to 25 cm",
+    "diet": "Zooplankton and small invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Black and white with a long white dorsal filament. Often seen in pairs or small groups.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "heniochus_acuminatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Moorish Idol",
+    "scientificName": "Zanclus cornutus",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 23 cm",
+    "diet": "Sponges and invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Distinctive tall dorsal fin and bold black-white-yellow pattern. Iconic reef species in Malaysia.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "zanclus_cornutus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Moon Wrasse",
+    "scientificName": "Thalassoma lunare",
+    "category": "Fish",
+    "habitat": "Coral reefs and rocky areas",
+    "size": "Up to 25 cm",
+    "diet": "Small invertebrates and fish",
+    "conservationStatus": "Least Concern",
+    "description": "Bright green-blue body with a yellow crescent on the tail. Very common and active on Malaysian reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "thalassoma_lunare",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Humphead Wrasse",
+    "scientificName": "Cheilinus undulatus",
+    "category": "Fish",
+    "habitat": "Coral reefs, lagoon and outer reef slopes",
+    "size": "Up to 230 cm",
+    "diet": "Molluscs, fish, echinoderms",
+    "conservationStatus": "Endangered",
+    "description": "Large, distinctive hump on the forehead of adults. Protected and important indicator species for reef health.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Endangered"
+    }
+  },
+  {
+    "commonName": "Blacktip Reef Shark",
+    "scientificName": "Carcharhinus melanopterus",
+    "category": "Shark",
+    "habitat": "Shallow coral reefs and lagoons",
+    "size": "Up to 180 cm",
+    "diet": "Fish, cephalopods, crustaceans",
+    "conservationStatus": "Vulnerable",
+    "description": "Easily identified by black tips on the dorsal and caudal fins. Common around Redang and Perhentian.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "carcharhinus_melanopterus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Whitetip Reef Shark",
+    "scientificName": "Triaenodon obesus",
+    "category": "Shark",
+    "habitat": "Coral reefs, often resting in caves",
+    "size": "Up to 210 cm",
+    "diet": "Fish, octopuses, crustaceans",
+    "conservationStatus": "Vulnerable",
+    "description": "White tips on dorsal and caudal fins. Often seen resting under ledges during the day.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "triaenodon_obesus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Blue-spotted Ribbontail Ray",
+    "scientificName": "Taeniura lymma",
+    "category": "Ray",
+    "habitat": "Sandy areas near coral reefs",
+    "size": "Up to 70 cm disc width",
+    "diet": "Benthic invertebrates",
+    "conservationStatus": "Near Threatened",
+    "description": "Bright blue spots on a yellowish-brown disc and a ribbon-like tail. Frequently encountered by divers and snorkellers.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "taeniura_lymma",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Near Threatened"
+    }
+  },
+  {
+    "commonName": "Green Sea Turtle",
+    "scientificName": "Chelonia mydas",
+    "category": "Turtle",
+    "habitat": "Coastal waters, seagrass beds, nesting beaches",
+    "size": "Up to 150 cm carapace",
+    "diet": "Herbivore as adult – seagrass and algae",
+    "conservationStatus": "Endangered",
+    "description": "One of four sea turtle species nesting in Malaysia. Important conservation focus in Terengganu.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "chelonia_mydas",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Endangered"
+    }
+  },
+  {
+    "commonName": "Hawksbill Turtle",
+    "scientificName": "Eretmochelys imbricata",
+    "category": "Turtle",
+    "habitat": "Coral reefs and coastal waters",
+    "size": "Up to 90 cm carapace",
+    "diet": "Sponges, invertebrates",
+    "conservationStatus": "Critically Endangered",
+    "description": "Named for its bird-like beak. Critically endangered due to demand for its shell (tortoiseshell).",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "eretmochelys_imbricata",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Critically Endangered"
+    }
+  },
+  {
+    "commonName": "Olive Ridley Turtle",
+    "scientificName": "Lepidochelys olivacea",
+    "category": "Turtle",
+    "habitat": "Coastal and open ocean",
+    "size": "Up to 70 cm carapace",
+    "diet": "Omnivore – crustaceans, molluscs, jellyfish",
+    "conservationStatus": "Vulnerable",
+    "description": "Smallest of the sea turtles found in Malaysia. Nests on selected beaches on the east coast.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Leatherback Turtle",
+    "scientificName": "Dermochelys coriacea",
+    "category": "Turtle",
+    "habitat": "Open ocean, occasional coastal nesting",
+    "size": "Up to 200 cm carapace",
+    "diet": "Jellyfish and soft-bodied invertebrates",
+    "conservationStatus": "Vulnerable",
+    "description": "Largest living turtle. Soft, leathery carapace. Historically nested in Terengganu; now extremely rare.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Parrotfish (Blue-barred)",
+    "scientificName": "Scarus ghobban",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 90 cm",
+    "diet": "Algae and coral",
+    "conservationStatus": "Least Concern",
+    "description": "Important reef grazers that help control algae. Variable colour phases; common on Malaysian reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "scarus_ghobban",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Bumphead Parrotfish",
+    "scientificName": "Bolbometopon muricatum",
+    "category": "Fish",
+    "habitat": "Outer reef slopes and lagoons",
+    "size": "Up to 130 cm",
+    "diet": "Coral and algae",
+    "conservationStatus": "Vulnerable",
+    "description": "Largest parrotfish; distinctive bulbous forehead. Important bioeroder of reefs.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Honeycomb Grouper",
+    "scientificName": "Epinephelus merra",
+    "category": "Fish",
+    "habitat": "Coral reefs and lagoons",
+    "size": "Up to 30 cm",
+    "diet": "Fish and crustaceans",
+    "conservationStatus": "Least Concern",
+    "description": "Small grouper with honeycomb-like dark spots. Common in shallow reef areas.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "epinephelus_merra",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Blacktip Grouper",
+    "scientificName": "Epinephelus fasciatus",
+    "category": "Fish",
+    "habitat": "Coral and rocky reefs",
+    "size": "Up to 40 cm",
+    "diet": "Fish and invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Reddish body with vertical bars and black tips on the dorsal spines. Widespread.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "epinephelus_fasciatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Coral Trout",
+    "scientificName": "Plectropomus leopardus",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 120 cm",
+    "diet": "Fish",
+    "conservationStatus": "Near Threatened",
+    "description": "Brightly coloured grouper with blue spots. Valued as a food fish and indicator of reef condition.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Near Threatened"
+    }
+  },
+  {
+    "commonName": "Sergeant Major",
+    "scientificName": "Abudefduf vaigiensis",
+    "category": "Fish",
+    "habitat": "Coral reefs and rocky shores",
+    "size": "Up to 20 cm",
+    "diet": "Zooplankton and algae",
+    "conservationStatus": "Least Concern",
+    "description": "Silver body with five vertical black bars. Often forms large schools near the surface.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "abudefduf_vaigiensis",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Three-spot Dascyllus",
+    "scientificName": "Dascyllus trimaculatus",
+    "category": "Fish",
+    "habitat": "Coral reefs, often near anemones or branching coral",
+    "size": "Up to 14 cm",
+    "diet": "Zooplankton and algae",
+    "conservationStatus": "Least Concern",
+    "description": "Black body with three white spots. Juveniles commonly associate with anemones.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "dascyllus_trimaculatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Blue and Gold Fusilier",
+    "scientificName": "Caesio teres",
+    "category": "Fish",
+    "habitat": "Mid-water above coral reefs",
+    "size": "Up to 40 cm",
+    "diet": "Zooplankton",
+    "conservationStatus": "Least Concern",
+    "description": "Bright blue upper body and yellow lower body and tail. Forms large schools.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "caesio_teres",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Golden Trevally",
+    "scientificName": "Gnathanodon speciosus",
+    "category": "Fish",
+    "habitat": "Reefs, lagoons and open water",
+    "size": "Up to 120 cm",
+    "diet": "Fish and crustaceans",
+    "conservationStatus": "Least Concern",
+    "description": "Juveniles are bright yellow with black bars; adults become silvery with yellow fins.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Orange-spotted Trevally",
+    "scientificName": "Carangoides bajad",
+    "category": "Fish",
+    "habitat": "Coral reefs and coastal waters",
+    "size": "Up to 55 cm",
+    "diet": "Fish and invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Silvery body with distinctive orange spots. Common around Malaysian islands.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Rabbitfish (Barred)",
+    "scientificName": "Siganus virgatus",
+    "category": "Fish",
+    "habitat": "Coral reefs and seagrass",
+    "size": "Up to 30 cm",
+    "diet": "Algae and seagrass",
+    "conservationStatus": "Least Concern",
+    "description": "Yellowish with dark diagonal bars. Important algal grazers on reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "siganus_virgatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Streaked Rabbitfish",
+    "scientificName": "Siganus javus",
+    "category": "Fish",
+    "habitat": "Coastal reefs and estuaries",
+    "size": "Up to 50 cm",
+    "diet": "Algae",
+    "conservationStatus": "Least Concern",
+    "description": "Greyish body with pale streaks and dark spots. Common in shallow coastal waters.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Moray Eel (Giant)",
+    "scientificName": "Gymnothorax javanicus",
+    "category": "Fish",
+    "habitat": "Coral reefs, crevices and caves",
+    "size": "Up to 300 cm",
+    "diet": "Fish and cephalopods",
+    "conservationStatus": "Least Concern",
+    "description": "Large mottled brown moray. Often seen with head protruding from reef holes.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "gymnothorax_javanicus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Crown-of-Thorns Starfish",
+    "scientificName": "Acanthaster planci",
+    "category": "Invertebrate",
+    "habitat": "Coral reefs",
+    "size": "Up to 40 cm diameter",
+    "diet": "Coral polyps",
+    "conservationStatus": "Not Evaluated",
+    "description": "Venomous spines; major coral predator. Outbreaks can severely damage reefs. Important monitoring species.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "acanthaster_planci",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Not Evaluated"
+    }
+  },
+  {
+    "commonName": "Blue Sea Star",
+    "scientificName": "Linckia laevigata",
+    "category": "Invertebrate",
+    "habitat": "Coral reefs and rubble",
+    "size": "Up to 30 cm",
+    "diet": "Detritus and encrusting organisms",
+    "conservationStatus": "Not Evaluated",
+    "description": "Bright blue starfish commonly seen on Malaysian reefs. Harmless and photogenic.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "linckia_laevigata",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Not Evaluated"
+    }
+  },
+  {
+    "commonName": "Giant Clam",
+    "scientificName": "Tridacna squamosa",
+    "category": "Invertebrate",
+    "habitat": "Coral reefs, sandy patches",
+    "size": "Up to 40 cm",
+    "diet": "Filter feeder + symbiotic algae",
+    "conservationStatus": "Least Concern",
+    "description": "Large colourful mantle. Important reef inhabitant and indicator of water quality.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Banded Sea Krait",
+    "scientificName": "Laticauda colubrina",
+    "category": "Reptile",
+    "habitat": "Coral reefs and rocky shores",
+    "size": "Up to 150 cm",
+    "diet": "Eels and small fish",
+    "conservationStatus": "Least Concern",
+    "description": "Black-and-white banded sea snake. Venomous but generally not aggressive. Sometimes seen near shore.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Dugong",
+    "scientificName": "Dugong dugon",
+    "category": "Mammal",
+    "habitat": "Seagrass beds in shallow coastal waters",
+    "size": "Up to 300 cm",
+    "diet": "Seagrass",
+    "conservationStatus": "Vulnerable",
+    "description": "Gentle marine mammal related to manatees. Present in some Malaysian coastal areas; conservation priority.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Whale Shark",
+    "scientificName": "Rhincodon typus",
+    "category": "Shark",
+    "habitat": "Open ocean and coastal waters",
+    "size": "Up to 1200 cm",
+    "diet": "Plankton and small fish",
+    "conservationStatus": "Endangered",
+    "description": "Largest living fish. Seasonal visitor to Malaysian waters; important for marine tourism and conservation.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Endangered"
+    }
+  },
+  {
+    "commonName": "Powder-blue Surgeonfish",
+    "scientificName": "Acanthurus leucosternon",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 23 cm",
+    "diet": "Algae",
+    "conservationStatus": "Least Concern",
+    "description": "Striking blue body with yellow dorsal fin and white face. Popular aquarium species; occurs in the region.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "acanthurus_leucosternon",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Orange-spine Unicornfish",
+    "scientificName": "Naso lituratus",
+    "category": "Fish",
+    "habitat": "Coral reefs and outer slopes",
+    "size": "Up to 45 cm",
+    "diet": "Algae",
+    "conservationStatus": "Least Concern",
+    "description": "Dark body with bright orange spine and lips. Common on Malaysian outer reefs.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "naso_lituratus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Spotted Eagle Ray",
+    "scientificName": "Aetobatus ocellatus",
+    "category": "Ray",
+    "habitat": "Coastal waters and reefs",
+    "size": "Up to 300 cm disc width",
+    "diet": "Molluscs and crustaceans",
+    "conservationStatus": "Vulnerable",
+    "description": "Distinctive white spots on a dark disc and a long whip-like tail. Graceful swimmer often seen in open water near reefs.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Vulnerable"
+    }
+  },
+  {
+    "commonName": "Bannerfish (Schooling)",
+    "scientificName": "Heniochus diphreutes",
+    "category": "Fish",
+    "habitat": "Mid-water above reefs",
+    "size": "Up to 21 cm",
+    "diet": "Zooplankton",
+    "conservationStatus": "Least Concern",
+    "description": "Similar to Longfin Bannerfish but typically schools in mid-water. Common around Malaysian islands.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Raccoon Butterflyfish",
+    "scientificName": "Chaetodon lunula",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 20 cm",
+    "diet": "Invertebrates and algae",
+    "conservationStatus": "Least Concern",
+    "description": "Yellow body with a black 'raccoon' mask across the eyes. Widespread Indo-Pacific species.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "chaetodon_lunula",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Threadfin Bream",
+    "scientificName": "Nemipterus japonicus",
+    "category": "Fish",
+    "habitat": "Sandy and muddy bottoms near reefs",
+    "size": "Up to 25 cm",
+    "diet": "Small invertebrates and fish",
+    "conservationStatus": "Least Concern",
+    "description": "Important commercial species in Malaysian fisheries. Pinkish body with yellow longitudinal lines.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Bigeye Snapper",
+    "scientificName": "Lutjanus lutjanus",
+    "category": "Fish",
+    "habitat": "Coral reefs and coastal waters",
+    "size": "Up to 35 cm",
+    "diet": "Fish and crustaceans",
+    "conservationStatus": "Least Concern",
+    "description": "Silvery body with a distinctive black spot on the lateral line. Common schooling snapper.",
+    "imageUrl": "",
+    "aiSupported": false,
+    "modelLabel": "",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Oriental Sweetlips",
+    "scientificName": "Plectorhinchus vittatus",
+    "category": "Fish",
+    "habitat": "Coral reefs",
+    "size": "Up to 50 cm",
+    "diet": "Invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Juveniles have striking black-and-white patterns; adults develop horizontal stripes. Popular with divers.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "plectorhinchus_vittatus",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Coral Grouper",
+    "scientificName": "Cephalopholis miniata",
+    "category": "Fish",
+    "habitat": "Coral-rich reefs",
+    "size": "Up to 45 cm",
+    "diet": "Fish and crustaceans",
+    "conservationStatus": "Least Concern",
+    "description": "Bright orange-red body covered in blue spots. Often seen under ledges and in caves.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "cephalopholis_miniata",
+    "sources": {
+      "occurrence": "Malaysian marine waters (east-coast reef checklists / OBIS context)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  },
+  {
+    "commonName": "Blue-ringed Angelfish",
+    "scientificName": "Pomacanthus annularis",
+    "category": "Fish",
+    "habitat": "Coral reefs and rocky areas",
+    "size": "Up to 45 cm",
+    "diet": "Sponges and invertebrates",
+    "conservationStatus": "Least Concern",
+    "description": "Yellow-orange body with blue rings and curved blue lines. Recorded on Malaysian coral reefs including the east coast islands.",
+    "imageUrl": "",
+    "aiSupported": true,
+    "modelLabel": "pomacanthus_annularis",
+    "sources": {
+      "occurrence": "Indo-West Pacific including Malaysia; common in reef surveys (Redang/Tioman region checklists)",
+      "conservation": "IUCN Red List – Least Concern"
+    }
+  }
+]

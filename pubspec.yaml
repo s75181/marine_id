@@ -1,0 +1,41 @@
+name: marine_id
+description: MarineID - Marine Species Identification and Sighting Record Management supporting SDG 14
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.2
+  firebase_core: ^3.8.1
+  firebase_auth: ^5.3.4
+  cloud_firestore: ^5.5.1
+  firebase_storage: ^12.3.7
+  image_picker: ^1.1.2
+  geolocator: ^13.0.2
+  geocoding: ^3.0.0
+  intl: ^0.19.0
+  tflite_flutter: ^0.11.0
+  image: ^4.3.0
+  shared_preferences: ^2.3.3
+  google_fonts: ^6.2.1
+  path_provider: ^2.1.5
+  uuid: ^4.5.1
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/species_seed.json
+    - assets/models/labels.txt
+    - assets/images/
+    - assets/icons/
