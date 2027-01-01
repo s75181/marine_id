@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../config/theme.dart';
 
@@ -31,7 +32,7 @@ class SpeciesDetailScreen extends StatelessWidget {
     final ai = species['aiSupported'] == true;
 
     return Scaffold(
-      backgroundColor: AppTheme.black,
+      backgroundColor: AppTheme.bg(context),
       appBar: AppBar(
         title: Text(species['commonName'] ?? 'Species'),
         leading: IconButton(
@@ -40,21 +41,42 @@ class SpeciesDetailScreen extends StatelessWidget {
         ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Image placeholder
-            Container(
-              width: double.infinity,
-              height: 200,
-              decoration: BoxDecoration(
-                color: AppTheme.navyLight,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppTheme.navyAccent.withOpacity(0.5)),
-              ),
-              child: const Center(
-                child: Icon(Icons.image, size: 64, color: AppTheme.silverDim),
+            // Species photo
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: SizedBox(
+                width: double.infinity,
+                height: 220,
+                child: (species['localImage'] != null && (species['localImage'] as String).isNotEmpty)
+                    ? Image.asset(
+                  species['localImage'] as String,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                    color: AppTheme.navyLight,
+                    child: const Center(child: Icon(Icons.image, size: 64, color: AppTheme.silverDim)),
+                  ),
+                )
+                    : (species['imageUrl'] != null && (species['imageUrl'] as String).isNotEmpty)
+                    ? CachedNetworkImage(
+                  imageUrl: species['imageUrl'] as String,
+                  fit: BoxFit.cover,
+                  placeholder: (_, __) => Container(
+                    color: AppTheme.navyLight,
+                    child: const Center(child: CircularProgressIndicator(color: AppTheme.silverDim, strokeWidth: 2)),
+                  ),
+                  errorWidget: (_, __, ___) => Container(
+                    color: AppTheme.navyLight,
+                    child: const Center(child: Icon(Icons.image, size: 64, color: AppTheme.silverDim)),
+                  ),
+                )
+                    : Container(
+                  color: AppTheme.navyLight,
+                  child: const Center(child: Icon(Icons.image, size: 64, color: AppTheme.silverDim)),
+                ),
               ),
             ),
             const SizedBox(height: 20),

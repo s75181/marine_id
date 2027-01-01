@@ -70,7 +70,7 @@ class _AiIdentifyScreenState extends State<AiIdentifyScreen> {
                     child: Text(
                       id.modelReady
                           ? 'On-device model ready (${id.labels.length} classes)'
-                          : 'Model not loaded',
+                          : 'AI model didn\'t load. Tap Reload.',
                       style: const TextStyle(color: AppTheme.silver),
                     ),
                   ),
@@ -81,11 +81,13 @@ class _AiIdentifyScreenState extends State<AiIdentifyScreen> {
                 Text(id.error!,
                     style: const TextStyle(color: AppTheme.warning, fontSize: 12)),
               ],
-              const SizedBox(height: 8),
-              const Text(
-                'AI suggestions are not scientifically verified. Always confirm before saving a sighting.',
-                style: TextStyle(color: AppTheme.silverDim, fontSize: 12),
-              ),
+              if (!id.modelReady) ...[
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () => id.loadModel(),
+                  child: const Text('Reload'),
+                ),
+              ],
             ],
           ),
         ),
@@ -124,4 +126,3 @@ class _AiIdentifyScreenState extends State<AiIdentifyScreen> {
     );
   }
 }
-

@@ -23,22 +23,24 @@ class SightingProvider extends ChangeNotifier {
     _isLoading = true;
     _error = null;
     notifyListeners();
-
     try {
       final snap = await _firestore
           .collection(AppConstants.sightingsCollection)
           .where('userId', isEqualTo: userId)
-          .orderBy('sightingDate', descending: true)
           .get();
-
       _sightings = snap.docs
           .map((d) => SightingModel.fromMap(d.id, d.data()))
           .toList();
+      // Sort newest first in code (no composite index required)
+      _sightings.sort((a, b) {
+        final da = a.sightingDate ?? DateTime(1970);
+        final db = b.sightingDate ?? DateTime(1970);
+        return db.compareTo(da);
+      });
     } catch (e) {
       _error = e.toString();
       debugPrint('Load sightings: $e');
     }
-
     _isLoading = false;
     notifyListeners();
   }

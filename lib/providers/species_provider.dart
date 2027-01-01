@@ -1,10 +1,11 @@
-
+import 'dart:convert';
+import 'package:flutter/services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import '../config/constants.dart';
 
-/// Manages the species catalogue, search and filters (Firestore-backed).
+/// Manages the species catalogue, search and filters (Firestore-backed with local fallback).
 class SpeciesProvider extends ChangeNotifier {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
@@ -58,10 +59,34 @@ class SpeciesProvider extends ChangeNotifier {
         return data;
       }).toList();
 
+      // Fallback: if Firestore is empty, load from local JSON asset
+      if (_allSpecies.isEmpty) {
+        debugPrint('Firestore species empty – loading from local asset');
+        final raw = await rootBundle.loadString('assets/data/species_seed.json');
+        final list = json.decode(raw) as List<dynamic>;
+        _allSpecies = list.asMap().entries.map((e) {
+          final m = Map<String, dynamic>.from(e.value as Map);
+          m['id'] = m['modelLabel'] ?? 'local_${e.key}';
+          return m;
+        }).toList();
+      }
+
       _applyFilters();
     } catch (e) {
       _error = 'Failed to load species: $e';
       debugPrint(_error);
+      // Last resort fallback
+      try {
+        final raw = await rootBundle.loadString('assets/data/species_seed.json');
+        final list = json.decode(raw) as List<dynamic>;
+        _allSpecies = list.asMap().entries.map((e) {
+          final m = Map<String, dynamic>.from(e.value as Map);
+          m['id'] = m['modelLabel'] ?? 'local_${e.key}';
+          return m;
+        }).toList();
+        _applyFilters();
+        _error = null;
+      } catch (_) {}
     }
 
     _isLoading = false;

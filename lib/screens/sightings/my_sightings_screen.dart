@@ -32,7 +32,7 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
     final provider = context.watch<SightingProvider>();
 
     return Scaffold(
-      backgroundColor: AppTheme.black,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppTheme.navy,
         onPressed: () async {
@@ -51,10 +51,10 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
       body: provider.isLoading
           ? const Center(child: CircularProgressIndicator())
           : provider.sightings.isEmpty
-          ? const Center(
+          ? Center(
         child: Text('No sightings yet.\nTap + to add one.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: AppTheme.silverDim)),
+            style: TextStyle(color: AppTheme.textDim(context))),
       )
           : RefreshIndicator(
         onRefresh: () async {
@@ -89,16 +89,16 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
                     : const Icon(Icons.image_not_supported,
                     color: AppTheme.silverDim),
                 title: Text(s.speciesCommonName,
-                    style: const TextStyle(color: AppTheme.white)),
+                    style: TextStyle(color: AppTheme.text(context))),
                 subtitle: Text(
                   '${DateFormat.yMMMd().format(s.sightingDate)}'
                       '${s.locationName != null ? ' · ${s.locationName}' : ''}'
                       '${s.fromAi ? ' · AI' : ''}',
-                  style: const TextStyle(
-                      color: AppTheme.silverDim, fontSize: 12),
+                  style: TextStyle(
+                      color: AppTheme.textDim(context), fontSize: 12),
                 ),
-                trailing: const Icon(Icons.chevron_right,
-                    color: AppTheme.silverDim),
+                trailing: Icon(Icons.chevron_right,
+                    color: AppTheme.textDim(context)),
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
@@ -115,4 +115,3 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
     );
   }
 }
-

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
@@ -56,7 +57,7 @@ class _SpeciesCatalogueScreenState extends State<SpeciesCatalogueScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: TextField(
             controller: _searchController,
-            style: const TextStyle(color: AppTheme.silver),
+            style: TextStyle(color: AppTheme.text(context)),
             decoration: InputDecoration(
               hintText: 'Search species...',
               prefixIcon: const Icon(Icons.search),
@@ -240,10 +241,7 @@ class _SpeciesCard extends StatelessWidget {
                   ),
                   child: Stack(
                     children: [
-                      const Center(
-                        child: Icon(Icons.image,
-                            size: 40, color: AppTheme.silverDim),
-                      ),
+                      _buildSpeciesImage(species),
                       if (ai)
                         Positioned(
                           top: 8,
@@ -278,8 +276,8 @@ class _SpeciesCard extends StatelessWidget {
                       species['commonName'] ?? '',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppTheme.white,
+                      style: TextStyle(
+                        color: AppTheme.text(context),
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                       ),
@@ -288,8 +286,8 @@ class _SpeciesCard extends StatelessWidget {
                       species['scientificName'] ?? '',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppTheme.silverDim,
+                      style: TextStyle(
+                        color: AppTheme.textDim(context),
                         fontSize: 11,
                         fontStyle: FontStyle.italic,
                       ),
@@ -323,3 +321,20 @@ class _SpeciesCard extends StatelessWidget {
   }
 }
 
+Widget _buildSpeciesImage(Map<String, dynamic> species) {
+  final local = species['localImage'] as String?;
+  if (local != null && local.isNotEmpty) {
+    return Image.asset(
+      local,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      height: double.infinity,
+      errorBuilder: (_, __, ___) => const Center(
+        child: Icon(Icons.image, size: 40, color: AppTheme.silverDim),
+      ),
+    );
+  }
+  return const Center(
+    child: Icon(Icons.image, size: 40, color: AppTheme.silverDim),
+  );
+}

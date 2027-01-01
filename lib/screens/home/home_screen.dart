@@ -6,6 +6,9 @@ import '../../config/constants.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/species_provider.dart';
 import '../../providers/sighting_provider.dart';
+import '../species/species_catalogue_screen.dart';
+import '../identify/ai_identify_screen.dart';
+import '../sightings/add_sighting_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -35,24 +38,16 @@ class _HomeScreenState extends State<HomeScreen> {
     final name = auth.user?.name ?? auth.firebaseUser?.displayName ?? 'Explorer';
 
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
       children: [
         Text('Welcome, $name',
             style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 6),
         Text(AppConstants.sdgInfo,
             style: Theme.of(context).textTheme.bodyMedium),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
         Row(
           children: [
-            Expanded(
-              child: _StatCard(
-                icon: Icons.grid_view,
-                label: 'Species',
-                value: '${species.allSpecies.length}',
-              ),
-            ),
-            const SizedBox(width: 12),
             Expanded(
               child: _StatCard(
                 icon: Icons.list_alt,
@@ -60,62 +55,66 @@ class _HomeScreenState extends State<HomeScreen> {
                 value: '${sightings.sightings.length}',
               ),
             ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _StatCard(
-                icon: Icons.smart_toy_outlined,
-                label: 'AI Species',
-                value: '${species.aiSupportedSpecies.length}',
-              ),
-            ),
             const SizedBox(width: 12),
             Expanded(
               child: _StatCard(
-                icon: Icons.public,
-                label: 'SDG',
-                value: '14',
+                icon: Icons.grid_view,
+                label: 'Species Recorded',
+                value: '${species.allSpecies.length}',
               ),
             ),
           ],
         ),
-        const SizedBox(height: 28),
-        Text('Quick actions', style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         _ActionTile(
           icon: Icons.camera_alt_outlined,
-          title: 'Identify a species',
+          title: 'Identify with AI',
           subtitle: 'Use on-device AI with your camera or gallery',
           onTap: () {
-            // Switch tab via parent is complex; user can use bottom nav
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Open the Identify tab below')),
-            );
-          },
-        ),
-        _ActionTile(
-          icon: Icons.add_circle_outline,
-          title: 'Log a sighting',
-          subtitle: 'Record location, photo and notes',
-          onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Open My Sightings → Add')),
-            );
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const AiIdentifyScreen()));
           },
         ),
         _ActionTile(
           icon: Icons.menu_book_outlined,
-          title: 'Browse catalogue',
+          title: 'Browse Species',
           subtitle: '45 Malaysian marine species',
           onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Open the Species tab below')),
-            );
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const SpeciesCatalogueScreen()));
           },
         ),
+        _ActionTile(
+          icon: Icons.add_circle_outline,
+          title: 'Add Sighting',
+          subtitle: 'Record location, photo and notes',
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const AddSightingScreen()));
+          },
+        ),
+        const SizedBox(height: 16),
+        Text('Recent Sightings', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        if (sightings.sightings.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: AppTheme.card(context),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppTheme.border(context).withOpacity(0.5)),
+            ),
+            child: Text('No sightings yet. Log your first one below.',
+                style: TextStyle(color: AppTheme.textDim(context))),
+          )
+        else
+          ...sightings.sightings.take(3).map((s) => Card(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              leading: Icon(Icons.visibility, color: AppTheme.accent(context)),
+              title: Text(s.speciesCommonName ?? 'Unknown', style: TextStyle(color: AppTheme.text(context))),
+              subtitle: Text(s.sightingDate?.toString().split(' ').first ?? '', style: TextStyle(color: AppTheme.textDim(context))),
+              trailing: Icon(Icons.chevron_right, color: AppTheme.textDim(context)),
+            ),
+          )),
+        const SizedBox(height: 8),
       ],
     );
   }
@@ -133,21 +132,21 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.navyLight,
+        color: AppTheme.card(context),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppTheme.navyAccent.withOpacity(0.5)),
+        border: Border.all(color: AppTheme.border(context).withOpacity(0.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppTheme.silver, size: 22),
+          Icon(icon, color: const Color(0xFF38BDF8), size: 22),
           const SizedBox(height: 12),
           Text(value,
-              style: const TextStyle(
-                  color: AppTheme.white,
+              style: TextStyle(
+                  color: AppTheme.text(context),
                   fontSize: 22,
                   fontWeight: FontWeight.w700)),
-          Text(label, style: const TextStyle(color: AppTheme.silverDim, fontSize: 12)),
+          Text(label, style: TextStyle(color: AppTheme.textDim(context), fontSize: 12)),
         ],
       ),
     );
@@ -172,13 +171,12 @@ class _ActionTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
-        leading: Icon(icon, color: AppTheme.silver),
-        title: Text(title, style: const TextStyle(color: AppTheme.white)),
-        subtitle: Text(subtitle, style: const TextStyle(color: AppTheme.silverDim)),
-        trailing: const Icon(Icons.chevron_right, color: AppTheme.silverDim),
+        leading: Icon(icon, color: const Color(0xFF38BDF8)),
+        title: Text(title, style: TextStyle(color: AppTheme.text(context))),
+        subtitle: Text(subtitle, style: TextStyle(color: AppTheme.textDim(context))),
+        trailing: Icon(Icons.chevron_right, color: AppTheme.textDim(context)),
         onTap: onTap,
       ),
     );
   }
 }
-
