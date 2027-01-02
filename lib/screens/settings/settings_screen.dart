@@ -50,9 +50,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
       await context.read<SpeciesProvider>().loadSpecies();
       if (!mounted) return;
-      final err = (result['errors'] as List).isNotEmpty
-          ? '\nErrors: ${result['errors']}'
-          : '';
+      final err = (result['errors'] as List).isNotEmpty ? '\nErrors: ${result['errors']}' : '';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -88,7 +86,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: Icon(
               context.watch<ThemeProvider>().isDark ? Icons.dark_mode : Icons.light_mode,
-              color: AppTheme.silver,
+              color: const Color(0xFF38BDF8),
             ),
             title: Text('Theme', style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             subtitle: Text(
@@ -98,7 +96,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
             trailing: Switch(
               value: context.watch<ThemeProvider>().isDark,
               onChanged: (_) => context.read<ThemeProvider>().toggle(),
-              activeColor: AppTheme.silver,
+              thumbColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const Color(0xFF0B1F44);
+                }
+                return const Color(0xFF94A3B8);
+              }),
+              trackColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return const Color(0xFF38BDF8);
+                }
+                return const Color(0xFF1E3A5F);
+              }),
             ),
           ),
           const Divider(),

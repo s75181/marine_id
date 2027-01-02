@@ -182,11 +182,13 @@ class _MainShellState extends State<MainShell> {
   }
 
   Widget _tile(IconData icon, String label, int index) {
+    final selected = _index == index;
+    final color = selected ? const Color(0xFF38BDF8) : AppTheme.silver;
     return ListTile(
-      leading: Icon(icon, color: AppTheme.silver),
-      title: Text(label, style: _item(AppTheme.silver)),
-      selected: _index == index,
-      selectedTileColor: AppTheme.navyLight,
+      leading: Icon(icon, color: color),
+      title: Text(label, style: _item(color)),
+      selected: selected,
+      selectedTileColor: const Color(0xFF123A5A),
       onTap: () {
         setState(() => _index = index);
         Navigator.pop(context);

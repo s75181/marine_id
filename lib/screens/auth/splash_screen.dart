@@ -34,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen>
       CurvedAnimation(parent: _controller, curve: Curves.easeIn),
     );
     _controller.forward();
-    Future.delayed(const Duration(milliseconds: 1600), _go);
+    Future.delayed(const Duration(seconds: 2), _go);
   }
 
   void _go() {
