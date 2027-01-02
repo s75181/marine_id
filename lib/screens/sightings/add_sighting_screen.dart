@@ -70,8 +70,7 @@ class _AddSightingScreenState extends State<AddSightingScreen> {
     if (pos != null) {
       _lat = pos.latitude;
       _lng = pos.longitude;
-      _locationName =
-      await _locationService.reverseGeocode(_lat!, _lng!);
+      _locationName = await _locationService.reverseGeocode(_lat!, _lng!);
     } else {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -112,15 +111,42 @@ class _AddSightingScreenState extends State<AddSightingScreen> {
     setState(() => _saving = false);
     if (!mounted) return;
     if (id != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Sighting saved')),
-      );
+      final overlay = Overlay.of(context, rootOverlay: true);
+      final bottom = MediaQuery.of(context).padding.bottom + 78;
       Navigator.pop(context, true);
+      late OverlayEntry entry;
+      entry = OverlayEntry(
+        builder: (_) => Positioned(
+          left: 16,
+          right: 16,
+          bottom: bottom,
+          child: Material(
+            color: const Color(0xFF38BDF8),
+            elevation: 6,
+            borderRadius: BorderRadius.circular(12),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: Text(
+                'Sighting saved',
+                style: TextStyle(
+                  color: Color(0xFF0B1F44),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      overlay.insert(entry);
+      Future<void>.delayed(const Duration(seconds: 2), () {
+        entry.remove();
+      });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-              context.read<SightingProvider>().error ?? 'Failed to save'),
+            context.read<SightingProvider>().error ?? 'Failed to save',
+          ),
         ),
       );
     }
@@ -296,4 +322,3 @@ class _AddSightingScreenState extends State<AddSightingScreen> {
     );
   }
 }
-

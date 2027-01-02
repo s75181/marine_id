@@ -30,8 +30,17 @@ class IdentificationProvider extends ChangeNotifier {
   String? get error => _error;
   List<String> get labels => List.unmodifiable(_labels);
 
-  Future<void> loadModel() async {
-    if (_modelReady && _interpreter != null) return;
+  Future<void>? _loadInFlight;
+
+  /// Loads once. Extra taps while a load is running wait for that same load.
+  Future<void> loadModel() {
+    if (_modelReady && _interpreter != null) return Future.value();
+    return _loadInFlight ??= _loadModel().whenComplete(() {
+      _loadInFlight = null;
+    });
+  }
+
+  Future<void> _loadModel() async {
     _isLoading = true;
     _error = null;
     notifyListeners();
@@ -45,25 +54,36 @@ class IdentificationProvider extends ChangeNotifier {
           .where((e) => e.isNotEmpty)
           .toList();
 
-      try {
-        _interpreter = await Interpreter.fromAsset(
-          'assets/models/marine_species.tflite',
-        );
-        _modelReady = true;
-        debugPrint(
-          'TFLite loaded. labels=${_labels.length} '
-              'in=${_interpreter!.getInputTensors()} '
-              'out=${_interpreter!.getOutputTensors()}',
-        );
-      } catch (e) {
-        _modelReady = false;
-        _interpreter = null;
+      Object? lastError;
+      for (var attempt = 0; attempt < 2; attempt++) {
+        try {
+          _interpreter?.close();
+          _interpreter = await Interpreter.fromAsset(AppConstants.tfliteModelPath);
+          _modelReady = true;
+          _error = null;
+          lastError = null;
+          debugPrint(
+            'TFLite loaded. labels=${_labels.length} '
+                'in=${_interpreter!.getInputTensors()} '
+                'out=${_interpreter!.getOutputTensors()}',
+          );
+          break;
+        } catch (e) {
+          lastError = e;
+          _modelReady = false;
+          _interpreter = null;
+          debugPrint('Model load failed (attempt ${attempt + 1}): $e');
+          if (attempt == 0) {
+            await Future<void>.delayed(const Duration(milliseconds: 400));
+          }
+        }
+      }
+      if (lastError != null) {
         _error =
-        'TFLite model missing. Add a trained model at assets/models/marine_species.tflite. '
-            'See assets/models/README_MODEL.md. Labels available: ${_labels.length}.';
-        debugPrint('Model load failed: $e');
+        'Could not open marine_species.tflite. Add it under flutter assets in pubspec.yaml, then stop the app and Run again.';
       }
     } catch (e) {
+      _modelReady = false;
       _error = 'Failed to load AI assets: $e';
     }
 

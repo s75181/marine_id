@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -27,6 +30,23 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
     });
   }
 
+  Widget _thumb(dynamic s) {
+    final path = s.localPhotoPath as String?;
+    if (path != null && File(path).existsSync()) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.file(File(path), width: 48, height: 48, fit: BoxFit.cover),
+      );
+    }
+    if (s.photoUrl != null && (s.photoUrl as String).isNotEmpty) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.network(s.photoUrl!, width: 48, height: 48, fit: BoxFit.cover),
+      );
+    }
+    return const Icon(Icons.image_not_supported, color: AppTheme.silverDim);
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<SightingProvider>();
@@ -52,18 +72,17 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
           ? const Center(child: CircularProgressIndicator())
           : provider.sightings.isEmpty
           ? Center(
-        child: Text('No sightings yet.\nTap + to add one.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppTheme.textDim(context))),
+        child: Text(
+          'No sightings yet.\nTap + to add one.',
+          textAlign: TextAlign.center,
+          style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 14),
+        ),
       )
           : RefreshIndicator(
         onRefresh: () async {
-          final uid =
-              context.read<AuthProvider>().firebaseUser?.uid;
+          final uid = context.read<AuthProvider>().firebaseUser?.uid;
           if (uid != null) {
-            await context
-                .read<SightingProvider>()
-                .loadSightings(uid);
+            await context.read<SightingProvider>().loadSightings(uid);
           }
         },
         child: ListView.builder(
@@ -73,37 +92,29 @@ class _MySightingsScreenState extends State<MySightingsScreen> {
             final s = provider.sightings[i];
             return Card(
               child: ListTile(
-                leading: s.photoUrl != null
-                    ? ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    s.photoUrl!,
-                    width: 48,
-                    height: 48,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
-                        Icons.image,
-                        color: AppTheme.silverDim),
+                leading: _thumb(s),
+                title: Text(
+                  s.speciesCommonName,
+                  style: GoogleFonts.fraunces(
+                    color: AppTheme.text(context),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                   ),
-                )
-                    : const Icon(Icons.image_not_supported,
-                    color: AppTheme.silverDim),
-                title: Text(s.speciesCommonName,
-                    style: TextStyle(color: AppTheme.text(context))),
+                ),
                 subtitle: Text(
                   '${DateFormat.yMMMd().format(s.sightingDate)}'
                       '${s.locationName != null ? ' · ${s.locationName}' : ''}'
                       '${s.fromAi ? ' · AI' : ''}',
-                  style: TextStyle(
-                      color: AppTheme.textDim(context), fontSize: 12),
+                  style: GoogleFonts.dmSans(
+                    color: AppTheme.textDim(context),
+                    fontSize: 12,
+                  ),
                 ),
-                trailing: Icon(Icons.chevron_right,
-                    color: AppTheme.textDim(context)),
+                trailing: Icon(Icons.chevron_right, color: AppTheme.textDim(context)),
                 onTap: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) =>
-                          SightingDetailScreen(sightingId: s.id),
+                      builder: (_) => SightingDetailScreen(sightingId: s.id),
                     ),
                   );
                 },

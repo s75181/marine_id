@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
 
 import '../config/constants.dart';
 import '../models/sighting_model.dart';
@@ -15,9 +17,18 @@ class SightingProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _error;
 
-  List<SightingModel> get sightings => _sightings;
+  Future<String?> _saveLocalPhoto(File file) async {
+    final dir = await getApplicationDocumentsDirectory();
+    final photos = Directory('${dir.path}/sighting_photos');
+    if (!await photos.exists()) await photos.create(recursive: true);
+    final name = '${const Uuid().v4()}.jpg';
+    final dest = File('${photos.path}/$name');
+    await file.copy(dest.path);
+    return dest.path;
+  }
   bool get isLoading => _isLoading;
   String? get error => _error;
+  List<SightingModel> get sightings => _sightings;
 
   Future<void> loadSightings(String userId) async {
     _isLoading = true;
@@ -28,15 +39,9 @@ class SightingProvider extends ChangeNotifier {
           .collection(AppConstants.sightingsCollection)
           .where('userId', isEqualTo: userId)
           .get();
-      _sightings = snap.docs
-          .map((d) => SightingModel.fromMap(d.id, d.data()))
-          .toList();
-      // Sort newest first in code (no composite index required)
-      _sightings.sort((a, b) {
-        final da = a.sightingDate ?? DateTime(1970);
-        final db = b.sightingDate ?? DateTime(1970);
-        return db.compareTo(da);
-      });
+      _sightings =
+          snap.docs.map((d) => SightingModel.fromMap(d.id, d.data())).toList();
+      _sightings.sort((a, b) => b.sightingDate.compareTo(a.sightingDate));
     } catch (e) {
       _error = e.toString();
       debugPrint('Load sightings: $e');
@@ -61,16 +66,24 @@ class SightingProvider extends ChangeNotifier {
     String? aiSuggestedLabel,
   }) async {
     try {
-      // Cloud Storage disabled on Spark.
-      // Keep the selected photo local; do not upload it.
-      const String? photoUrl = null;
+      // Local photo storage (no Firebase Storage needed).
+      String? localPhotoPath;
+      if (photoFile != null) {
+        try {
+          localPhotoPath = await _saveLocalPhoto(photoFile);
+        } catch (e) {
+          debugPrint('Local photo save failed: $e');
+        }
+      }
 
       final data = {
         'userId': userId,
         'speciesId': speciesId,
         'speciesCommonName': speciesCommonName,
         'speciesScientificName': speciesScientificName,
-        'photoUrl': photoUrl,
+        'photoUrl': null,
+        'localPhotoPath': localPhotoPath,
+        'hasLocalPhoto': localPhotoPath != null,
         'latitude': latitude,
         'longitude': longitude,
         'locationName': locationName,
@@ -90,15 +103,12 @@ class SightingProvider extends ChangeNotifier {
       await _firestore
           .collection(AppConstants.usersCollection)
           .doc(userId)
-          .update({
-        'sightingCount': FieldValue.increment(1),
-      });
+          .update({'sightingCount': FieldValue.increment(1)});
 
       await loadSightings(userId);
       return ref.id;
     } catch (e) {
       _error = e.toString();
-      debugPrint('Add sighting error: $e');
       notifyListeners();
       return null;
     }
@@ -119,10 +129,21 @@ class SightingProvider extends ChangeNotifier {
     String? notes,
   }) async {
     try {
+      String? photoUrl = existingPhotoUrl;
+      if (newPhotoFile != null) {
+        try {
+          photoUrl = await _storage.uploadSightingPhoto(
+            userId: userId,
+            file: newPhotoFile,
+          );
+        } catch (_) {
+          // keep existing photoUrl on Spark
+        }
+      }
+
       final updates = <String, dynamic>{
         'updatedAt': FieldValue.serverTimestamp(),
       };
-
       if (speciesId != null) updates['speciesId'] = speciesId;
       if (speciesCommonName != null) {
         updates['speciesCommonName'] = speciesCommonName;
@@ -130,17 +151,13 @@ class SightingProvider extends ChangeNotifier {
       if (speciesScientificName != null) {
         updates['speciesScientificName'] = speciesScientificName;
       }
-
-      // Preserve an existing photo URL if one exists.
-      // New photos are not uploaded on Spark.
+      if (photoUrl != null) updates['photoUrl'] = photoUrl;
       if (latitude != null) updates['latitude'] = latitude;
       if (longitude != null) updates['longitude'] = longitude;
       if (locationName != null) updates['locationName'] = locationName;
-
       if (sightingDate != null) {
         updates['sightingDate'] = Timestamp.fromDate(sightingDate);
       }
-
       if (notes != null) updates['notes'] = notes;
 
       await _firestore
@@ -152,7 +169,6 @@ class SightingProvider extends ChangeNotifier {
       return true;
     } catch (e) {
       _error = e.toString();
-      debugPrint('Update sighting error: $e');
       notifyListeners();
       return false;
     }
@@ -160,23 +176,26 @@ class SightingProvider extends ChangeNotifier {
 
   Future<bool> deleteSighting(String sightingId, String userId) async {
     try {
+      final doc = await _firestore
+          .collection(AppConstants.sightingsCollection)
+          .doc(sightingId)
+          .get();
+      final photoUrl = doc.data()?['photoUrl'] as String?;
+      if (photoUrl != null && photoUrl.isNotEmpty) {
+        await _storage.deletePhoto(photoUrl);
+      }
       await _firestore
           .collection(AppConstants.sightingsCollection)
           .doc(sightingId)
           .delete();
-
       await _firestore
           .collection(AppConstants.usersCollection)
           .doc(userId)
-          .update({
-        'sightingCount': FieldValue.increment(-1),
-      });
-
+          .update({'sightingCount': FieldValue.increment(-1)});
       await loadSightings(userId);
       return true;
     } catch (e) {
       _error = e.toString();
-      debugPrint('Delete sighting error: $e');
       notifyListeners();
       return false;
     }

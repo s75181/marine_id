@@ -37,6 +37,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/species_seed.json
+    - assets/models/marine_species.tflite
     - assets/models/labels.txt
     - assets/images/
     - assets/images/species/

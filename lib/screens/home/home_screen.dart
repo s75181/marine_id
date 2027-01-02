@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
@@ -40,11 +41,24 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 120),
       children: [
-        Text('Welcome, $name',
-            style: Theme.of(context).textTheme.headlineMedium),
+        Text(
+          'Welcome, $name',
+          style: GoogleFonts.fraunces(
+            color: AppTheme.text(context),
+            fontSize: 22,
+            fontWeight: FontWeight.w600,
+            height: 1.2,
+          ),
+        ),
         const SizedBox(height: 6),
-        Text(AppConstants.sdgInfo,
-            style: Theme.of(context).textTheme.bodyMedium),
+        Text(
+          AppConstants.sdgInfo,
+          style: GoogleFonts.dmSans(
+            color: AppTheme.textDim(context),
+            fontSize: 14,
+            height: 1.4,
+          ),
+        ),
         const SizedBox(height: 20),
         Row(
           children: [
@@ -91,7 +105,14 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
         const SizedBox(height: 16),
-        Text('Recent Sightings', style: Theme.of(context).textTheme.titleLarge),
+        Text(
+          'Recent Sightings',
+          style: GoogleFonts.fraunces(
+            color: AppTheme.text(context),
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         const SizedBox(height: 12),
         if (sightings.sightings.isEmpty)
           Container(
@@ -101,16 +122,28 @@ class _HomeScreenState extends State<HomeScreen> {
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: AppTheme.border(context).withOpacity(0.5)),
             ),
-            child: Text('No sightings yet. Log your first one below.',
-                style: TextStyle(color: AppTheme.textDim(context))),
+            child: Text(
+              'No sightings yet. Log your first one below.',
+              style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 14),
+            ),
           )
         else
           ...sightings.sightings.take(3).map((s) => Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: ListTile(
               leading: Icon(Icons.visibility, color: AppTheme.accent(context)),
-              title: Text(s.speciesCommonName ?? 'Unknown', style: TextStyle(color: AppTheme.text(context))),
-              subtitle: Text(s.sightingDate?.toString().split(' ').first ?? '', style: TextStyle(color: AppTheme.textDim(context))),
+              title: Text(
+                s.speciesCommonName,
+                style: GoogleFonts.fraunces(
+                  color: AppTheme.text(context),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                s.sightingDate.toString().split(' ').first,
+                style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12),
+              ),
               trailing: Icon(Icons.chevron_right, color: AppTheme.textDim(context)),
             ),
           )),
@@ -141,12 +174,18 @@ class _StatCard extends StatelessWidget {
         children: [
           Icon(icon, color: const Color(0xFF38BDF8), size: 22),
           const SizedBox(height: 12),
-          Text(value,
-              style: TextStyle(
-                  color: AppTheme.text(context),
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700)),
-          Text(label, style: TextStyle(color: AppTheme.textDim(context), fontSize: 12)),
+          Text(
+            value,
+            style: GoogleFonts.fraunces(
+              color: AppTheme.text(context),
+              fontSize: 22,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            label,
+            style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12),
+          ),
         ],
       ),
     );
@@ -172,8 +211,18 @@ class _ActionTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         leading: Icon(icon, color: const Color(0xFF38BDF8)),
-        title: Text(title, style: TextStyle(color: AppTheme.text(context))),
-        subtitle: Text(subtitle, style: TextStyle(color: AppTheme.textDim(context))),
+        title: Text(
+          title,
+          style: GoogleFonts.fraunces(
+            color: AppTheme.text(context),
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12, height: 1.3),
+        ),
         trailing: Icon(Icons.chevron_right, color: AppTheme.textDim(context)),
         onTap: onTap,
       ),

@@ -1,7 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
 import '../config/constants.dart';
 import '../models/user_model.dart';
 
@@ -135,6 +136,21 @@ class AuthProvider extends ChangeNotifier {
         .collection(AppConstants.usersCollection)
         .doc(_firebaseUser!.uid)
         .update({'name': name.trim()});
+    await refreshUser();
+  }
+
+  Future<void> updateProfilePhoto(File file) async {
+    if (_firebaseUser == null) return;
+    final dir = await getApplicationDocumentsDirectory();
+    final folder = Directory('${dir.path}/profile_photos');
+    if (!await folder.exists()) await folder.create(recursive: true);
+    final dest = File('${folder.path}/${_firebaseUser!.uid}.jpg');
+    if (await dest.exists()) await dest.delete();
+    await file.copy(dest.path);
+    await _firestore
+        .collection(AppConstants.usersCollection)
+        .doc(_firebaseUser!.uid)
+        .set({'localPhotoPath': dest.path}, SetOptions(merge: true));
     await refreshUser();
   }
 }

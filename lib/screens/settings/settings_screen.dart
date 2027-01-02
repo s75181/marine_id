@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
@@ -23,19 +24,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.navyLight,
         title: Text('Import Species Data',
-            style: TextStyle(color: AppTheme.white)),
+            style: GoogleFonts.fraunces(color: AppTheme.white, fontSize: 18, fontWeight: FontWeight.w600)),
         content: Text(
           'This will upload the curated Malaysian marine species list into Firestore. Existing species (same scientific name) will be skipped. Continue?',
-          style: TextStyle(color: AppTheme.text(context)),
+          style: GoogleFonts.dmSans(color: AppTheme.text(context), fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Cancel'),
+            child: const Text('Cancel'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text('Import'),
+            child: const Text('Import'),
           ),
         ],
       ),
@@ -47,10 +48,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       final result = await SpeciesImportService().importFromAsset();
       if (!mounted) return;
-
-      // Reload catalogue
       await context.read<SpeciesProvider>().loadSpecies();
-
       if (!mounted) return;
       final err = (result['errors'] as List).isNotEmpty
           ? '\nErrors: ${result['errors']}'
@@ -78,9 +76,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text('Settings & About'),
+        title: Text('Settings & About', style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w600)),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, size: 20),
+          icon: const Icon(Icons.arrow_back_ios_new, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -92,10 +90,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               context.watch<ThemeProvider>().isDark ? Icons.dark_mode : Icons.light_mode,
               color: AppTheme.silver,
             ),
-            title: Text('Theme', style: TextStyle(color: AppTheme.text(context))),
+            title: Text('Theme', style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             subtitle: Text(
               context.watch<ThemeProvider>().isDark ? 'Dark mode' : 'Light mode',
-              style: TextStyle(color: AppTheme.textDim(context)),
+              style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12),
             ),
             trailing: Switch(
               value: context.watch<ThemeProvider>().isDark,
@@ -104,35 +102,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           const Divider(),
-
-          // ONE-TIME IMPORT
           ListTile(
             leading: _importing
-                ? const SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-                : Icon(Icons.cloud_upload_outlined,
-                color: AppTheme.accent(context)),
+                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                : Icon(Icons.cloud_upload_outlined, color: AppTheme.accent(context)),
             title: Text('Import Species Catalogue',
-                style: TextStyle(color: AppTheme.text(context))),
+                style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             subtitle: Text(
               'One-time upload of curated Malaysian species to Firestore',
-              style: TextStyle(color: AppTheme.textDim(context), fontSize: 12),
+              style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12),
             ),
             onTap: _importing ? null : _runImport,
           ),
           const Divider(),
-
           ListTile(
             leading: Icon(Icons.delete_outline, color: AppTheme.accent(context)),
             title: Text('Clear local data',
-                style: TextStyle(color: AppTheme.text(context))),
+                style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                    content: Text('Local data cleared (placeholder)')),
+                const SnackBar(content: Text('Local data cleared (placeholder)')),
               );
             },
           ),
@@ -140,39 +129,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             leading: Icon(Icons.info_outline, color: AppTheme.accent(context)),
             title: Text('SDG 14 Information',
-                style: TextStyle(color: AppTheme.text(context))),
+                style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             subtitle: Text(
               AppConstants.sdgInfo,
-              style: TextStyle(color: AppTheme.textDim(context), fontSize: 12),
+              style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12, height: 1.3),
             ),
           ),
           const Divider(),
           ListTile(
-            leading: Icon(Icons.warning_amber_outlined,
-                color: AppTheme.warning),
+            leading: Icon(Icons.warning_amber_outlined, color: AppTheme.warning),
             title: Text('AI Disclaimer',
-                style: TextStyle(color: AppTheme.text(context))),
+                style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             subtitle: Text(
               'AI identification results are suggestions only and are not scientifically verified. Always confirm the species before saving a sighting.',
-              style: TextStyle(color: AppTheme.textDim(context), fontSize: 12),
+              style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12, height: 1.3),
             ),
           ),
           const Divider(),
           ListTile(
             leading: Icon(Icons.apps, color: AppTheme.accent(context)),
-            title:
-            Text('Version', style: TextStyle(color: AppTheme.text(context))),
-            subtitle: Text('1.0.0',
-                style: TextStyle(color: AppTheme.textDim(context))),
+            title: Text('Version',
+                style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
+            subtitle: Text('1.0.0', style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12)),
           ),
           const Divider(),
           ListTile(
             leading: Icon(Icons.copyright, color: AppTheme.accent(context)),
-            title:
-            Text('Credits', style: TextStyle(color: AppTheme.text(context))),
+            title: Text('Credits',
+                style: GoogleFonts.fraunces(color: AppTheme.text(context), fontSize: 16, fontWeight: FontWeight.w600)),
             subtitle: Text(
               'Species data curated from Malaysian reef checklists, OBIS Malaysia context, MyBIS and IUCN Red List. Model: MobileNetV2 transfer learning. Built with Flutter & Firebase.',
-              style: TextStyle(color: AppTheme.textDim(context), fontSize: 12),
+              style: GoogleFonts.dmSans(color: AppTheme.textDim(context), fontSize: 12, height: 1.3),
             ),
           ),
         ],

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/identification_provider.dart';
+import '../auth/login_screen.dart';
 import '../species/species_catalogue_screen.dart';
 import '../identify/ai_identify_screen.dart';
 import '../sightings/my_sightings_screen.dart';
@@ -28,11 +31,22 @@ class _MainShellState extends State<MainShell> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<IdentificationProvider>().loadModel();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     const titles = ['Home', 'Species Catalogue', 'AI Identify', 'My Sightings'];
     return Scaffold(
       appBar: AppBar(
-        title: Text(titles[_index]),
+        title: Text(
+          titles[_index],
+          style: GoogleFonts.fraunces(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
         leading: Builder(
           builder: (ctx) => IconButton(
             icon: const Icon(Icons.menu),
@@ -56,7 +70,14 @@ class _MainShellState extends State<MainShell> {
         backgroundColor: const Color(0xFF0D1B2E),
         indicatorColor: const Color(0xFF38BDF8),
         surfaceTintColor: Colors.transparent,
-        elevation: 3,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return GoogleFonts.fraunces(
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+            color: selected ? const Color(0xFF38BDF8) : const Color(0xFF94A3B8),
+          );
+        }),
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
@@ -83,6 +104,12 @@ class _MainShellState extends State<MainShell> {
     );
   }
 
+  TextStyle _item(Color color) => GoogleFonts.fraunces(
+    color: color,
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+  );
+
   Widget _buildDrawer(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     return Drawer(
@@ -101,17 +128,17 @@ class _MainShellState extends State<MainShell> {
                   fit: BoxFit.contain,
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'MarineID',
-                  style: TextStyle(
-                    color: AppTheme.silver,
+                  style: GoogleFonts.fraunces(
+                    color: AppTheme.white,
                     fontSize: 22,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 Text(
                   auth.user?.name ?? 'Guest',
-                  style: const TextStyle(color: AppTheme.silverDim),
+                  style: GoogleFonts.dmSans(color: AppTheme.silverDim, fontSize: 13),
                 ),
               ],
             ),
@@ -122,7 +149,7 @@ class _MainShellState extends State<MainShell> {
           _tile(Icons.list_alt, 'My Sightings', 3),
           ListTile(
             leading: const Icon(Icons.person, color: AppTheme.silver),
-            title: const Text('Profile', style: TextStyle(color: AppTheme.silver)),
+            title: Text('Profile', style: _item(AppTheme.silver)),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()));
@@ -131,7 +158,7 @@ class _MainShellState extends State<MainShell> {
           const Divider(color: AppTheme.navyAccent),
           ListTile(
             leading: const Icon(Icons.settings, color: AppTheme.silver),
-            title: const Text('Settings & About', style: TextStyle(color: AppTheme.silver)),
+            title: Text('Settings & About', style: _item(AppTheme.silver)),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()));
@@ -139,12 +166,14 @@ class _MainShellState extends State<MainShell> {
           ),
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.redAccent),
-            title: const Text('Logout', style: TextStyle(color: Colors.redAccent)),
+            title: Text('Logout', style: _item(Colors.redAccent)),
             onTap: () async {
               await context.read<AuthProvider>().logout();
-              if (context.mounted) {
-                Navigator.pop(context);
-              }
+              if (!context.mounted) return;
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                    (_) => false,
+              );
             },
           ),
         ],
@@ -155,7 +184,7 @@ class _MainShellState extends State<MainShell> {
   Widget _tile(IconData icon, String label, int index) {
     return ListTile(
       leading: Icon(icon, color: AppTheme.silver),
-      title: Text(label, style: const TextStyle(color: AppTheme.silver)),
+      title: Text(label, style: _item(AppTheme.silver)),
       selected: _index == index,
       selectedTileColor: AppTheme.navyLight,
       onTap: () {

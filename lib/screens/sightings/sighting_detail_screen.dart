@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -71,7 +73,12 @@ class SightingDetailScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          if (s.photoUrl != null)
+          if (s.localPhotoPath != null && File(s.localPhotoPath!).existsSync())
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.file(File(s.localPhotoPath!), height: 220, fit: BoxFit.cover),
+            )
+          else if (s.photoUrl != null && s.photoUrl!.isNotEmpty)
             ClipRRect(
               borderRadius: BorderRadius.circular(14),
               child: Image.network(s.photoUrl!, height: 220, fit: BoxFit.cover),
@@ -118,4 +125,3 @@ class SightingDetailScreen extends StatelessWidget {
     );
   }
 }
-

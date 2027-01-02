@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import '../../config/theme.dart';
@@ -57,7 +57,7 @@ class _SpeciesCatalogueScreenState extends State<SpeciesCatalogueScreen> {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: TextField(
             controller: _searchController,
-            style: TextStyle(color: AppTheme.text(context)),
+            style: GoogleFonts.dmSans(color: AppTheme.text(context), fontSize: 15),
             decoration: InputDecoration(
               hintText: 'Search species...',
               prefixIcon: const Icon(Icons.search),
@@ -78,10 +78,8 @@ class _SpeciesCatalogueScreenState extends State<SpeciesCatalogueScreen> {
             },
           ),
         ),
-
-        // Category chips
         SizedBox(
-          height: 42,
+          height: 46,
           child: ListView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -89,45 +87,71 @@ class _SpeciesCatalogueScreenState extends State<SpeciesCatalogueScreen> {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: FilterChip(
-                  label: const Text('All'),
+                  label: Text('All', style: GoogleFonts.fraunces(fontSize: 13, fontWeight: FontWeight.w600)),
                   selected: provider.selectedCategory == null,
                   onSelected: (_) => provider.setCategory(null),
-                  selectedColor: AppTheme.navy,
-                  checkmarkColor: AppTheme.silver,
-                  labelStyle: TextStyle(
+                  showCheckmark: true,
+                  selectedColor: const Color(0xFF38BDF8),
+                  checkmarkColor: const Color(0xFF0B1F44),
+                  backgroundColor: AppTheme.card(context),
+                  side: BorderSide(
                     color: provider.selectedCategory == null
-                        ? AppTheme.white
-                        : AppTheme.silver,
+                        ? const Color(0xFF38BDF8)
+                        : AppTheme.border(context),
                   ),
-                  backgroundColor: AppTheme.navyLight,
+                  color: WidgetStateProperty.resolveWith((states) {
+                    if (states.contains(WidgetState.selected)) {
+                      return const Color(0xFF38BDF8);
+                    }
+                    return AppTheme.card(context);
+                  }),
+                  labelStyle: GoogleFonts.fraunces(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: provider.selectedCategory == null
+                        ? const Color(0xFF0B1F44)
+                        : AppTheme.text(context),
+                  ),
                 ),
               ),
               ...provider.categories.map(
                     (c) => Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: FilterChip(
-                    label: Text(c),
+                    label: Text(c, style: GoogleFonts.fraunces(fontSize: 13, fontWeight: FontWeight.w600)),
                     selected: provider.selectedCategory == c,
                     onSelected: (_) => provider.setCategory(
                       provider.selectedCategory == c ? null : c,
                     ),
-                    selectedColor: AppTheme.navy,
-                    checkmarkColor: AppTheme.silver,
-                    labelStyle: TextStyle(
+                    showCheckmark: true,
+                    selectedColor: const Color(0xFF38BDF8),
+                    checkmarkColor: const Color(0xFF0B1F44),
+                    backgroundColor: AppTheme.card(context),
+                    side: BorderSide(
                       color: provider.selectedCategory == c
-                          ? AppTheme.white
-                          : AppTheme.silver,
+                          ? const Color(0xFF38BDF8)
+                          : AppTheme.border(context),
                     ),
-                    backgroundColor: AppTheme.navyLight,
+                    color: WidgetStateProperty.resolveWith((states) {
+                      if (states.contains(WidgetState.selected)) {
+                        return const Color(0xFF38BDF8);
+                      }
+                      return AppTheme.card(context);
+                    }),
+                    labelStyle: GoogleFonts.fraunces(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: provider.selectedCategory == c
+                          ? const Color(0xFF0B1F44)
+                          : AppTheme.text(context),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
         ),
-
         const SizedBox(height: 8),
-
         Expanded(
           child: provider.isLoading
               ? const Center(child: CircularProgressIndicator())
@@ -143,36 +167,13 @@ class _SpeciesCatalogueScreenState extends State<SpeciesCatalogueScreen> {
             ),
           )
               : provider.species.isEmpty
-              ? Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.water,
-                    size: 48, color: AppTheme.silverDim),
-                const SizedBox(height: 12),
-                Text(
-                  'No species found',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Import species data from Settings if the catalogue is empty.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(fontSize: 12),
-                ),
-              ],
-            ),
-          )
+              ? const Center(child: Text('No species found'))
               : RefreshIndicator(
             onRefresh: () => provider.loadSpecies(),
             color: AppTheme.silver,
             child: GridView.builder(
               padding: const EdgeInsets.all(16),
-              gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 childAspectRatio: 0.72,
                 crossAxisSpacing: 12,
@@ -183,13 +184,11 @@ class _SpeciesCatalogueScreenState extends State<SpeciesCatalogueScreen> {
                 final s = provider.species[index];
                 return _SpeciesCard(
                   species: s,
-                  statusColor: _statusColor(
-                      s['conservationStatus'] as String?),
+                  statusColor: _statusColor(s['conservationStatus'] as String?),
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) =>
-                            SpeciesDetailScreen(species: s),
+                        builder: (_) => SpeciesDetailScreen(species: s),
                       ),
                     );
                   },
@@ -227,7 +226,7 @@ class _SpeciesCard extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppTheme.navyAccent.withOpacity(0.5)),
+            border: Border.all(color: AppTheme.border(context).withOpacity(0.6)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,8 +246,7 @@ class _SpeciesCard extends StatelessWidget {
                           top: 8,
                           right: 8,
                           child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
                               color: AppTheme.aiBadge,
                               borderRadius: BorderRadius.circular(6),
@@ -276,8 +274,8 @@ class _SpeciesCard extends StatelessWidget {
                       species['commonName'] ?? '',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppTheme.text(context),
+                      style: GoogleFonts.fraunces(
+                        color: AppTheme.white,
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                       ),
@@ -286,16 +284,15 @@ class _SpeciesCard extends StatelessWidget {
                       species['scientificName'] ?? '',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppTheme.textDim(context),
+                      style: GoogleFonts.dmSans(
+                        color: AppTheme.silver,
                         fontSize: 11,
                         fontStyle: FontStyle.italic,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: statusColor.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(4),
@@ -303,7 +300,7 @@ class _SpeciesCard extends StatelessWidget {
                       ),
                       child: Text(
                         species['conservationStatus'] ?? '',
-                        style: TextStyle(
+                        style: GoogleFonts.dmSans(
                           color: statusColor,
                           fontSize: 10,
                           fontWeight: FontWeight.w600,

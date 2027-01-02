@@ -7,6 +7,7 @@ class SightingModel {
   final String speciesCommonName;
   final String speciesScientificName;
   final String? photoUrl;
+  final String? localPhotoPath;
   final double? latitude;
   final double? longitude;
   final String? locationName;
@@ -25,6 +26,7 @@ class SightingModel {
     required this.speciesCommonName,
     required this.speciesScientificName,
     this.photoUrl,
+    this.localPhotoPath,
     this.latitude,
     this.longitude,
     this.locationName,
@@ -45,6 +47,7 @@ class SightingModel {
       speciesCommonName: map['speciesCommonName'] ?? '',
       speciesScientificName: map['speciesScientificName'] ?? '',
       photoUrl: map['photoUrl'],
+      localPhotoPath: map['localPhotoPath'],
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
       locationName: map['locationName'],
@@ -64,6 +67,7 @@ class SightingModel {
     'speciesCommonName': speciesCommonName,
     'speciesScientificName': speciesScientificName,
     'photoUrl': photoUrl,
+    'localPhotoPath': localPhotoPath,
     'latitude': latitude,
     'longitude': longitude,
     'locationName': locationName,
@@ -76,4 +80,3 @@ class SightingModel {
     'updatedAt': updatedAt != null ? Timestamp.fromDate(updatedAt!) : null,
   };
 }
-

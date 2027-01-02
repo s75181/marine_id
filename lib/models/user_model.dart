@@ -3,6 +3,7 @@ class UserModel {
   final String name;
   final String email;
   final String? photoUrl;
+  final String? localPhotoPath;
   final int sightingCount;
   final DateTime? createdAt;
 
@@ -11,6 +12,7 @@ class UserModel {
     required this.name,
     required this.email,
     this.photoUrl,
+    this.localPhotoPath,
     this.sightingCount = 0,
     this.createdAt,
   });
@@ -21,6 +23,7 @@ class UserModel {
       name: map['name'] ?? '',
       email: map['email'] ?? '',
       photoUrl: map['photoUrl'],
+      localPhotoPath: map['localPhotoPath'],
       sightingCount: map['sightingCount'] ?? 0,
       createdAt: map['createdAt']?.toDate(),
     );
@@ -30,7 +33,7 @@ class UserModel {
     'name': name,
     'email': email,
     'photoUrl': photoUrl,
+    'localPhotoPath': localPhotoPath,
     'sightingCount': sightingCount,
   };
 }
-

@@ -99,37 +99,53 @@ class AiResultScreen extends StatelessWidget {
                   : null,
             );
           }),
-          const SizedBox(height: 20),
-          ElevatedButton.icon(
-            onPressed: matched == null
-                ? null
-                : () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => AddSightingScreen(
-                    preselectedSpecies: matched,
-                    fromAi: true,
-                    aiConfidence: conf,
-                    aiSuggestedLabel: label,
-                    initialPhoto: id.lastImage,
-                  ),
-                ),
-              );
-            },
-            icon: const Icon(Icons.add_circle_outline),
-            label: const Text('Confirm & log sighting'),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: () {
-              id.clearResult();
-              Navigator.pop(context);
-            },
-            child: const Text('Try another photo'),
-          ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  onPressed: matched == null
+                      ? null
+                      : () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => AddSightingScreen(
+                          preselectedSpecies: matched,
+                          fromAi: true,
+                          aiConfidence: conf,
+                          aiSuggestedLabel: label,
+                          initialPhoto: id.lastImage,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.add_circle_outline),
+                  label: const Text('Confirm & log sighting'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: OutlinedButton(
+                  onPressed: () {
+                    id.clearResult();
+                    Navigator.pop(context);
+                  },
+                  child: const Text('Try another photo'),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
-
